@@ -369,3 +369,116 @@ svg{width:1em;height:1em;display:inline-block;fill:none;stroke:currentColor;stro
   .entry-mark{width:42px;height:42px;margin-bottom:6px;}
   .entry-card h1{font-size:29px;}
 }
+
+/* ============================================================
+   v2 — RPG 컨트롤 · 성가 플레이어 · 캐릭터 커스터마이징
+   ============================================================ */
+/* 가상 조이스틱 (왼손 하단) */
+.joy{
+  position:fixed;left:12px;bottom:calc(var(--safe-bottom) + 12px);z-index:32;
+  width:118px;height:118px;border-radius:50%;touch-action:none;
+  background:radial-gradient(circle at 50% 45%, rgba(255,253,248,.34), rgba(30,40,34,.34) 72%);
+  border:1.5px solid rgba(255,253,248,.62);box-shadow:0 8px 22px rgba(10,14,10,.28);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  display:grid;place-items:center;
+}
+.joy-ring{position:absolute;inset:16px;border-radius:50%;border:1.5px dashed rgba(255,253,248,.55);pointer-events:none;}
+.joy-knob{
+  width:52px;height:52px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 38% 32%, #fffdf6, #e7d4a8 62%, #c9a058);
+  border:1.5px solid rgba(255,255,255,.9);box-shadow:0 5px 12px rgba(20,14,4,.35);
+  transition:transform .04s linear;
+}
+.joy.active{background:radial-gradient(circle at 50% 45%, rgba(255,250,236,.48), rgba(30,40,34,.4) 72%);}
+
+/* ± 줌 버튼 (오른쪽, 44px 이상) */
+.zoom-ctrl{position:fixed;right:10px;bottom:calc(var(--safe-bottom) + 104px);z-index:32;display:flex;flex-direction:column;gap:8px;}
+.zoom-btn{
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;touch-action:manipulation;
+  background:rgba(255,253,248,.92);border:1px solid var(--line);color:var(--olive-deep);
+  box-shadow:0 6px 16px rgba(20,16,8,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.zoom-btn svg{width:22px;height:22px;stroke-width:2.4;}
+.zoom-btn:active{transform:scale(.94);background:var(--olive-soft);}
+
+/* 하단 행동 바 — 조이스틱 오른쪽 영역 */
+.actionbar{
+  left:140px;right:8px;bottom:calc(var(--safe-bottom) + 12px);transform:none;
+  max-width:none;justify-content:flex-start;
+}
+.ctx-wrap{bottom:calc(var(--safe-bottom) + 94px);}
+.hint{bottom:calc(var(--safe-bottom) + 148px);}
+
+/* 성가 오르간 미니 플레이어 */
+.music-player{
+  position:fixed;right:10px;top:calc(var(--safe-top) + 92px);z-index:33;width:182px;
+  padding:8px 10px 10px;border-radius:18px;
+  background:rgba(255,253,248,.93);border:1px solid var(--line);
+  box-shadow:0 10px 26px rgba(20,16,8,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  color:var(--ink);font-size:11px;
+}
+.music-player .mp-min{
+  position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);display:grid;place-items:center;color:var(--muted);
+}
+.music-player .mp-min svg{width:13px;height:13px;}
+.music-player.min .mp-body{display:none;}
+.music-player.min{width:auto;padding:8px 40px 8px 10px;}
+.mp-head{display:flex;align-items:center;gap:5px;font-weight:800;color:var(--olive-deep);font-size:11px;letter-spacing:-.01em;}
+.mp-head svg{width:14px;height:14px;}
+.mp-badge{margin-left:auto;margin-right:24px;padding:1px 6px;border-radius:99px;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold-deep);font-size:9px;font-weight:800;}
+.music-player.playing .mp-head svg{animation:mpBeat 1.4s ease-in-out infinite;}
+@keyframes mpBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.mp-body{margin-top:6px;display:flex;flex-direction:column;gap:4px;}
+.mp-title{font-family:'Noto Serif CJK KR','AppleMyungjo','Batang',Georgia,serif;font-size:14px;font-weight:700;line-height:1.2;color:var(--ink);}
+.mp-sub{font-size:10px;color:var(--muted);font-weight:600;}
+.mp-meta{display:flex;flex-direction:column;gap:1px;padding:5px 6px;border-radius:9px;background:var(--bg);border:1px solid var(--line);}
+.mp-meta p{margin:0;font-size:9px;line-height:1.4;color:var(--muted);word-break:keep-all;}
+.mp-controls{display:flex;align-items:center;gap:5px;margin-top:2px;}
+.mp-btn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--olive-deep);flex:none;}
+.mp-btn svg{width:14px;height:14px;}
+.mp-btn.mp-play{background:var(--olive-deep);color:#FFF9EC;border-color:var(--olive-deep);width:36px;height:36px;}
+.mp-btn.mp-play svg{width:16px;height:16px;}
+.mp-vol{flex:1 1 0;min-width:0;height:4px;accent-color:var(--olive);}
+
+/* 입장 시트 v2 */
+.entry-main{display:grid;grid-template-columns:112px 1fr;gap:10px;margin-bottom:10px;align-items:start;}
+.entry-preview{
+  position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(ellipse at 50% 30%, #FFF8E8, #EFE4CD 78%);aspect-ratio:112/150;
+}
+.entry-preview canvas{width:100%;height:100%;display:block;}
+.entry-preview span{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:9px;font-weight:700;color:var(--olive);letter-spacing:.02em;pointer-events:none;}
+.entry-fields .field-row{margin-bottom:8px;}
+.entry-fields .pick-row{margin-bottom:0;grid-template-columns:1fr 1fr;gap:7px;}
+.entry-card{max-width:470px;}
+.customize{margin-bottom:10px;display:flex;flex-direction:column;gap:5px;}
+.customize .field-label{margin:2px 0 1px;}
+.opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.opt-btn{
+  min-height:38px;padding:5px 4px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);
+  font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.2;text-align:center;transition:all .15s ease;
+}
+.opt-btn.on{border-color:var(--olive-deep);background:var(--olive-soft);color:var(--olive-deep);box-shadow:0 0 0 3px rgba(79,96,68,.12);}
+.swatch-row{display:flex;align-items:center;gap:8px;min-height:30px;}
+.swatch-row .field-label{margin:0;flex:none;width:44px;}
+.swatches{display:flex;gap:6px;flex-wrap:wrap;}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line), 0 2px 6px rgba(20,16,8,.14);padding:0;transition:transform .1s ease;}
+.sw.on{box-shadow:0 0 0 2.5px var(--olive-deep), 0 3px 8px rgba(20,16,8,.2);transform:scale(1.08);}
+
+@media (min-width:640px){
+  .joy{left:24px;bottom:24px;width:132px;height:132px;}
+  .zoom-ctrl{right:24px;bottom:128px;}
+  .actionbar{left:50%;right:auto;bottom:22px;transform:translateX(-50%);max-width:calc(100vw - 400px);min-width:360px;justify-content:center;}
+  .ctx-wrap{bottom:calc(var(--safe-bottom) + 100px);}
+  .hint{bottom:calc(var(--safe-bottom) + 158px);}
+  .music-player{right:24px;top:calc(var(--safe-top) + 86px);width:226px;}
+  .entry-main{grid-template-columns:128px 1fr;}
+}
+@media (max-width:380px){
+  .actionbar{left:132px;}
+  .joy{left:8px;width:112px;height:112px;}
+  .music-player{width:168px;}
+}
+.pick-row .seg button{padding:0 2px;font-size:12px;}
+.entry-preview span{background:rgba(255,253,248,.72);padding:1px 0;}

@@ -6,6 +6,8 @@
 <meta name="theme-color" content="#1c2b55">
 <title>천마성당 · 3D 온라인 성전</title>
 <meta name="description" content="경기도 남양주시 화도읍 천주교 의정부교구 천마성당을 3D로 거니는 온라인 성전">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="./favicon.ico">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -30,13 +32,17 @@
     <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.5c3 4 5 6.6 5 9.5a5 5 0 0 1-10 0c0-2.9 2-5.5 5-9.5Z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
     <symbol id="i-altar" viewBox="0 0 24 24"><path d="M4 9h16v2.2H4z"/><path d="M6 11.2V21M18 11.2V21"/><path d="M12 3v4M10 5h4"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1.2-1.2"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.2A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.8C19 15.7 12 20 12 20Z"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8L12 3.5Z"/></symbol>
     <symbol id="i-veil" viewBox="0 0 24 24"><path d="M6.2 20.5c0-6.8 2-13.2 5.8-16.8 3.8 3.6 5.8 10 5.8 16.8"/><path d="M8.4 9.4c2 1.6 5.2 1.6 7.2 0"/><path d="M12 4.2v16.3M9.4 20.5h5.2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5L7 4.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7V5Z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7L5 19V5Z"/></symbol>
+    <symbol id="i-sit" viewBox="0 0 24 24"><path d="M7 4v8h8M7 12l-1 7M15 10v4l4 4M9 20h6"/></symbol>
   </defs>
 </svg>
 
@@ -52,74 +58,72 @@
 <header class="topbar" id="topbar" hidden>
   <div class="brand">
     <span class="brand-mark"><svg><use href="#i-cross"/></svg></span>
-    <div class="brand-text">
-      <strong>천마성당</strong>
-      <span>남양주 화도읍 · 3D 성전</span>
-    </div>
+    <div class="brand-text"><strong>천마성당</strong><span>남양주 화도읍 · 3D 성전</span></div>
   </div>
   <div class="top-actions">
-    <button class="guide-pill" id="guidePill" type="button" aria-label="오늘의 입장 예절">
-      <svg><use href="#i-checklist"/></svg>
-      <span>입장 예절</span>
-      <b id="guideCount">0/5</b>
-    </button>
-    <button class="icon-btn" id="btnVeil" type="button" aria-label="미사포 쓰기/벗기">
-      <svg><use href="#i-veil"/></svg>
-    </button>
-    <button class="icon-btn" id="btnSound" type="button" aria-label="소리 켜기/끄기">
-      <svg id="soundIcon"><use href="#i-sound-on"/></svg>
-    </button>
+    <button class="guide-pill" id="guidePill" type="button" aria-label="오늘의 입장 예절"><svg><use href="#i-checklist"/></svg><span>입장 예절</span><b id="guideCount">0/5</b></button>
+    <button class="icon-btn" id="btnVeil" type="button" aria-label="미사포 쓰기/벗기"><svg><use href="#i-veil"/></svg></button>
+    <button class="icon-btn" id="btnSound" type="button" aria-label="소리 켜기/끄기"><svg id="soundIcon"><use href="#i-sound-on"/></svg></button>
     <button class="profile-chip" id="btnProfile" type="button" aria-label="이름·스타일 변경">나</button>
   </div>
 </header>
 
 <!-- ===== 장소 배지 / 힌트 ===== -->
-<div class="place-badge" id="placeBadge" hidden>
-  <svg><use href="#i-door"/></svg><span id="placeLabel">마당</span>
-</div>
+<div class="place-badge" id="placeBadge" hidden><svg><use href="#i-door"/></svg><span id="placeLabel">마당</span></div>
 <div class="hint" id="hint" hidden></div>
 
 <!-- ===== 컨텍스트 프롬프트 ===== -->
 <div class="ctx-wrap">
-  <button class="ctx-btn" id="ctxBtn" type="button" hidden>
-    <svg id="ctxIcon"><use href="#i-bow"/></svg>
-    <span id="ctxLabel">인사하기</span>
-  </button>
+  <button class="ctx-btn" id="ctxBtn" type="button" hidden><svg id="ctxIcon"><use href="#i-bow"/></svg><span id="ctxLabel">인사하기</span></button>
 </div>
 
 <!-- ===== 기도 중 바 ===== -->
-<div class="pray-bar" id="prayBar" hidden>
-  <span class="pray-dot"></span>
-  <span>기도 중 · 마음을 가만히 모읍니다</span>
-  <button type="button" id="btnStandUp">일어나기</button>
-</div>
+<div class="pray-bar" id="prayBar" hidden><span class="pray-dot"></span><span>기도 중 · 마음을 가만히 모읍니다</span><button type="button" id="btnStandUp">일어나기</button></div>
 
 <!-- ===== 기도문 캡션 ===== -->
 <div class="caption" id="prayerCaption" hidden></div>
-
 <!-- ===== 토스트 ===== -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ===== 하단 행동 바 ===== -->
 <nav class="actionbar" id="actionBar" aria-label="행동 버튼" hidden></nav>
 
+<!-- ===== RPG 컨트롤: 가상 조이스틱 + 줌 버튼 ===== -->
+<div class="joy" id="joyBase" aria-label="이동 조이스틱"><div class="joy-ring"></div><div class="joy-knob" id="joyKnob"></div></div>
+<div class="zoom-ctrl">
+  <button class="zoom-btn" id="btnZoomIn" type="button" aria-label="확대"><svg><use href="#i-plus"/></svg></button>
+  <button class="zoom-btn" id="btnZoomOut" type="button" aria-label="축소"><svg><use href="#i-minus"/></svg></button>
+</div>
+
+<!-- ===== 성가 오르간 미니 플레이어 ===== -->
+<section class="music-player" id="musicPlayer" aria-label="성가 오르간 플레이어">
+  <button class="mp-min" id="mpMin" type="button" aria-label="플레이어 접기/펼치기"><svg><use href="#i-minus"/></svg></button>
+  <div class="mp-head"><svg><use href="#i-music"/></svg><span>성가 오르간</span><span class="mp-badge">CC0 · PD</span></div>
+  <div class="mp-body">
+    <div class="mp-title" id="mpTitle">Ubi Caritas</div>
+    <div class="mp-sub" id="mpSubtitle"></div>
+    <div class="mp-meta">
+      <p id="mpSource"></p>
+      <p id="mpPerformer"></p>
+      <p id="mpLicense"></p>
+    </div>
+    <div class="mp-controls">
+      <button class="mp-btn" id="mpPrev" type="button" aria-label="이전 곡"><svg><use href="#i-prev"/></svg></button>
+      <button class="mp-btn mp-play" id="mpPlay" type="button" aria-label="재생/일시정지"><svg id="mpPlayIcon"><use href="#i-play"/></svg></button>
+      <button class="mp-btn" id="mpNext" type="button" aria-label="다음 곡"><svg><use href="#i-next"/></svg></button>
+      <input class="mp-vol" id="mpVol" type="range" min="0" max="100" value="70" aria-label="볼륨">
+    </div>
+  </div>
+</section>
+
 <!-- ===== 시트(공통 오버레이) ===== -->
 <div class="backdrop" id="backdrop" hidden>
-  <!-- 미사시간 -->
   <section class="sheet" id="sheetMass" hidden>
-    <div class="sheet-head">
-      <h2><svg><use href="#i-clock"/></svg>미사시간</h2>
-      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
-    </div>
+    <div class="sheet-head"><h2><svg><use href="#i-clock"/></svg>미사시간</h2><button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
     <div class="sheet-body" id="massBody"></div>
   </section>
-
-  <!-- 오늘의 매일미사 순서 -->
   <section class="sheet" id="sheetOrder" hidden>
-    <div class="sheet-head">
-      <h2><svg><use href="#i-book"/></svg>오늘의 매일미사 순서</h2>
-      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
-    </div>
+    <div class="sheet-head"><h2><svg><use href="#i-book"/></svg>오늘의 매일미사 순서</h2><button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
     <div class="sheet-body">
       <p class="sheet-lead" id="orderDate"></p>
       <ol class="order-steps">
@@ -128,33 +132,20 @@
         <li><b>성찬</b><span>예물 봉헌, 감사 기도와 성체·성혈 축성, 주님의 기도, 평화 인사, 영성체로 이어집니다.</span></li>
         <li><b>마침</b><span>영성체 후 기도와 강복·파견으로 마칩니다.</span></li>
       </ol>
-      <div class="note-card">
-        <svg><use href="#i-info"/></svg>
-        <p>전례 본문과 성가 음원은 저작권 보호를 위해 이 공간에 싣지 않습니다. 오늘의 매일미사 본문과 독서는 한국천주교주교회의 공식 페이지에서 보실 수 있어요.</p>
-      </div>
-      <a class="btn primary" href="https://missa.cbck.or.kr" target="_blank" rel="noopener noreferrer">
-        <svg><use href="#i-link"/></svg>한국천주교주교회의 매일미사 열기
-      </a>
+      <div class="note-card"><svg><use href="#i-info"/></svg><p>전례 본문과 성가 음원은 저작권 보호를 위해 이 공간에 싣지 않습니다. 오늘의 매일미사 본문과 독서는 한국천주교주교회의 공식 페이지에서 보실 수 있어요.</p></div>
+      <a class="btn primary" href="https://missa.cbck.or.kr" target="_blank" rel="noopener noreferrer"><svg><use href="#i-link"/></svg>한국천주교주교회의 매일미사 열기</a>
       <p class="fine">미사 참례 예절 · 휴대폰은 꺼 두고, 성전 안에서는 정숙하게, 음식물 반입은 삼갑니다.</p>
     </div>
   </section>
-
-  <!-- 묵주기도 -->
   <section class="sheet" id="sheetRosary" hidden>
-    <div class="sheet-head">
-      <h2><svg><use href="#i-rosary"/></svg>묵주기도</h2>
-      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
-    </div>
+    <div class="sheet-head"><h2><svg><use href="#i-rosary"/></svg>묵주기도</h2><button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
     <div class="sheet-body">
       <div class="seg-tabs" id="rosaryTabs" role="tablist"></div>
       <div class="mystery-list" id="mysteryList"></div>
       <div class="rosary-stage">
         <p class="rosary-count" id="rosaryCount">첫째 단 · 0 / 10알</p>
         <div class="beads" id="rosaryBeads"></div>
-        <div class="rosary-actions">
-          <button class="btn soft" type="button" id="btnBeadBack">이전 알</button>
-          <button class="btn primary" type="button" id="btnBead">알 넘기기</button>
-        </div>
+        <div class="rosary-actions"><button class="btn soft" type="button" id="btnBeadBack">이전 알</button><button class="btn primary" type="button" id="btnBead">알 넘기기</button></div>
       </div>
       <div class="prayer-texts">
         <details><summary>주님의 기도</summary><p>하늘에 계신 우리 아버지, 아버지의 이름이 거룩히 빛나시며 아버지의 나라가 오시며 아버지의 뜻이 하늘에서와 같이 땅에서도 이루어지소서. 오늘 저희에게 일용할 양식을 주시고 저희에게 잘못한 이를 저희가 용서하오니 저희 죄를 용서하시고 저희를 유혹에 빠지지 않게 하시고 악에서 구하소서. 아멘.</p></details>
@@ -164,13 +155,8 @@
       <p class="fine">성전 안에서는 조용히, 미사가 시작되면 묵주기도를 마치고 미사에 참여합니다.</p>
     </div>
   </section>
-
-  <!-- 봉헌초 -->
   <section class="sheet" id="sheetCandle" hidden>
-    <div class="sheet-head">
-      <h2><svg><use href="#i-candle"/></svg>봉헌초 밝히기</h2>
-      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
-    </div>
+    <div class="sheet-head"><h2><svg><use href="#i-candle"/></svg>봉헌초 밝히기</h2><button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
     <div class="sheet-body">
       <p class="sheet-lead" id="candleLead">봉헌초 선반에 촛불을 밝히고, 마음에 담은 지향을 적어 보세요.</p>
       <div class="candle-grid" id="candleGrid"></div>
@@ -181,30 +167,17 @@
       <p class="fine">작성한 지향은 이 브라우저에만 기억되며, 모두가 존중하는 말만 남겨 주세요.</p>
     </div>
   </section>
-
-  <!-- 오늘의 입장 예절 -->
   <section class="sheet" id="sheetGuide" hidden>
-    <div class="sheet-head">
-      <h2><svg><use href="#i-checklist"/></svg>오늘의 입장 예절</h2>
-      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
-    </div>
+    <div class="sheet-head"><h2><svg><use href="#i-checklist"/></svg>오늘의 입장 예절</h2><button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
     <div class="sheet-body">
       <p class="sheet-lead">자유롭게 거닐며, 원하실 때 한 단계씩 따라 해 보세요. 모두 하지 않아도 괜찮아요.</p>
       <ol class="guide-list" id="guideList"></ol>
-      <div class="note-card">
-        <svg><use href="#i-info"/></svg>
-        <p>천주교 예절 참고 · 성당에 들어갈 때는 성수를 찍고 성호경을 바친 뒤 제대(예수 그리스도를 상징)를 향해 깊은 절로 인사합니다. 감실(붉은 성체등) 앞에서도 허리를 굽혀 공경을 표하며, 한국교회는 무릎 절 대신 깊은 절을 할 수 있습니다.</p>
-      </div>
-      <p class="fine">출처 · 한국천주교주교회의 「가톨릭 교회 교리서 요약」 / 가톨릭신문 교회 상식(2024.7.7, 2026.7.26) / 의정부교구 전례 동작 안내 / 천마성당 공식 홈페이지.</p>
+      <div class="note-card"><svg><use href="#i-info"/></svg><p>천주교 예절 참고 · 성당에 들어갈 때는 성수를 찍고 성호경을 바친 뒤 제대(예수 그리스도를 상징)를 향해 깊은 절로 인사합니다. 감실(붉은 성체등) 앞에서도 허리를 굽혀 공경을 표하며, 한국교회는 무릎 절 대신 깊은 절을 할 수 있습니다.</p></div>
+      <p class="fine">출처 · 한국천주교주교회의 「가톨릭 교회 교리서 요약」 / 가톨릭신문 교회 상식 / 의정부교구 전례 동작 안내 / 천마성당 공식 홈페이지.</p>
     </div>
   </section>
-
-  <!-- 퇴장 예절 -->
   <section class="sheet" id="sheetExit" hidden>
-    <div class="sheet-head">
-      <h2><svg><use href="#i-exit"/></svg>마당으로 나가기</h2>
-      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
-    </div>
+    <div class="sheet-head"><h2><svg><use href="#i-exit"/></svg>마당으로 나가기</h2><button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
     <div class="sheet-body">
       <p class="sheet-lead">나가기 전에 오늘의 퇴장 예절을 기억해 볼까요?</p>
       <ul class="exit-list">
@@ -215,13 +188,8 @@
       <button class="btn ghost" type="button" id="btnExitNow">바로 나가기</button>
     </div>
   </section>
-
-  <!-- 미사포 입장 선택 (성당 문 앞) -->
   <section class="sheet" id="sheetVeil" hidden>
-    <div class="sheet-head">
-      <h2><svg><use href="#i-veil"/></svg>성전에 들어가며</h2>
-      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
-    </div>
+    <div class="sheet-head"><h2><svg><use href="#i-veil"/></svg>성전에 들어가며</h2><button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
     <div class="sheet-body">
       <p class="sheet-lead">성전 문 앞이에요. 오늘은 미사포를 쓰고 들어갈까요?</p>
       <div class="veil-note"><svg><use href="#i-info"/></svg><p>가톨릭 교회에서 여성 교우가 전례와 기도 때 미사보를 쓰는 것은 오랜 전통이며, 요즘은 자유롭게 선택하는 교우도 많습니다. 언제든 위쪽 미사포 버튼으로 바꿀 수 있어요.</p></div>
@@ -229,18 +197,15 @@
       <button class="btn ghost" type="button" id="btnVeilNo">그냥 들어가기</button>
     </div>
   </section>
-
-  <!-- 도움말 -->
   <section class="sheet" id="sheetHelp" hidden>
-    <div class="sheet-head">
-      <h2><svg><use href="#i-info"/></svg>걷는 방법</h2>
-      <button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button>
-    </div>
+    <div class="sheet-head"><h2><svg><use href="#i-info"/></svg>걷는 방법</h2><button class="sheet-close" type="button" data-close aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
     <div class="sheet-body">
       <ul class="help-list">
-        <li><b>모바일</b><span>바닥을 탭하면 걸어가요 · 한 손가락 드래그로 시점 회전 · 두 손가락 핀치로 확대/축소</span></li>
-        <li><b>PC</b><span>바닥 클릭 또는 WASD·방향키로 이동 · 드래그 회전 · 마우스 휠 줌</span></li>
-        <li><b>안내 링</b><span>마당 성모상, 옥상 예수 성심상, 성수대, 제대·감실, 봉헌초 앞에 다가가면 버튼이 나타나요.</span></li>
+        <li><b>모바일</b><span>왼손 아래 조이스틱으로 앞/뒤/좌/우 이동 · 화면 드래그로 시점 360° 회전 · 두 손가락 핀치 또는 오른쪽 ＋/－ 버튼으로 확대·축소</span></li>
+        <li><b>PC</b><span>WASD·방향키 이동 · 드래그 회전 · 마우스 휠(또는 ＋/－ 키)로 확대·축소 · 바닥 클릭으로 그 자리까지 이동</span></li>
+        <li><b>내부 동선</b><span>자동문 → 상부 랜딩 → 계단 → 로비 → 오크 문 → 성전. 로비 오른쪽 복도 끝 계단으로 2층 성가대석, 로비 왼쪽 계단으로 지하 소성전·강당에 갈 수 있어요.</span></li>
+        <li><b>안내 링 · 앉기</b><span>성모상·예수 성심상·성수대·제대·봉헌초·고해소 앞에서 버튼이 나타나요. 중앙 통로에서 장의자 옆에 서면 「앉기」 버튼이 떠요.</span></li>
+        <li><b>성가 오르간</b><span>오른쪽 위 플레이어에서 퍼블릭 도메인 그레고리오 성가를 자체 합성 오르간으로 들을 수 있어요(CC0·PD).</span></li>
       </ul>
     </div>
   </section>
@@ -253,50 +218,27 @@
       <div class="entry-mark"><svg><use href="#i-cross"/></svg></div>
       <p class="eyebrow">남양주 화도읍 · 천주교 의정부교구</p>
       <h1>천마성당</h1>
-      <p class="lead">3D 온라인 성전에 오신 것을 환영합니다.<br>세례명과 이름으로 자리를 밝혀 주세요.</p>
+      <p class="lead">3D 온라인 성전에 오신 것을 환영합니다.<br>세례명과 이름, 그리고 나의 모습을 골라 주세요.</p>
     </div>
-    <div class="field-row">
-      <label class="field">
-        <span>세례명</span>
-        <input id="inBaptism" type="text" maxlength="12" placeholder="미카엘" autocomplete="off" autocapitalize="off" spellcheck="false">
-      </label>
-      <label class="field">
-        <span>이름</span>
-        <input id="inName" type="text" maxlength="12" placeholder="홍길동" autocomplete="off" autocapitalize="off" spellcheck="false">
-      </label>
-    </div>
-    <div class="pick-row">
-      <div>
-        <p class="field-label">캐릭터</p>
-        <div class="seg" id="genderSeg">
-          <button type="button" data-gender="female" class="on">여성</button>
-          <button type="button" data-gender="male">남성</button>
+    <div class="entry-main">
+      <div class="entry-preview"><canvas id="previewCanvas" aria-label="캐릭터 미리보기"></canvas><span>실시간 미리보기</span></div>
+      <div class="entry-fields">
+        <div class="field-row">
+          <label class="field"><span>세례명</span><input id="inBaptism" type="text" maxlength="12" placeholder="미카엘" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <label class="field"><span>이름</span><input id="inName" type="text" maxlength="12" placeholder="홍길동" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
         </div>
-      </div>
-      <div id="veilRow">
-        <p class="field-label">미사포</p>
-        <div class="seg gold" id="veilSeg">
-          <button type="button" data-veil="true">쓰기</button>
-          <button type="button" data-veil="false" class="on">안 쓰기</button>
+        <div class="pick-row">
+          <div><p class="field-label">캐릭터</p><div class="seg" id="genderSeg"><button type="button" data-gender="female" class="on">여성</button><button type="button" data-gender="male">남성</button></div></div>
+          <div id="veilRow"><p class="field-label">미사포</p><div class="seg gold" id="veilSeg"><button type="button" data-veil="true">쓰기</button><button type="button" data-veil="false" class="on">안 쓰기</button></div></div>
         </div>
       </div>
     </div>
-    <div class="style-pick">
-      <p class="field-label">옷차림</p>
-      <div class="style-grid" id="styleGrid">
-        <button type="button" class="style-opt on" data-style="classic">
-          <span class="swatch sw-classic"></span>
-          <span>단정한 옷차림</span>
-        </button>
-        <button type="button" class="style-opt" data-style="rose">
-          <span class="swatch sw-veil"></span>
-          <span>장미빛 가디건</span>
-        </button>
-        <button type="button" class="style-opt" data-style="olive">
-          <span class="swatch sw-olive"></span>
-          <span>올리브 외투</span>
-        </button>
-      </div>
+    <div class="customize">
+      <p class="field-label">옷차림</p><div class="opt-grid" id="outfitGrid"></div>
+      <p class="field-label">헤어스타일</p><div class="opt-grid" id="hairGrid"></div>
+      <div class="swatch-row"><span class="field-label">상의 색</span><div class="swatches" id="topSwatches"></div></div>
+      <div class="swatch-row"><span class="field-label">하의 색</span><div class="swatches" id="bottomSwatches"></div></div>
+      <div class="swatch-row"><span class="field-label">헤어 색</span><div class="swatches" id="hairSwatches"></div></div>
     </div>
     <p class="form-error" id="entryError" hidden></p>
     <button class="btn primary entry-btn" id="btnEnter" type="button">마당으로 들어가기</button>
@@ -306,7 +248,6 @@
 </div>
 
 <div class="fade" id="fade"></div>
-
 <script type="module" src="./app.js"></script>
 </body>
 </html>
